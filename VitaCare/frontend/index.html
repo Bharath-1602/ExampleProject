@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VitaCare — Modern Healthcare Management Platform. Manage users, pharmacy, appointments, and health records." />
+  <title>VitaCare — Healthcare Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ───── Floating Blobs (background decoration) ───── -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- ───── Sidebar ───── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <span class="brand-text">VitaCare</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-tab="dashboard" id="nav-dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-tab="users" id="nav-users">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        <span>Users</span>
+      </button>
+      <button class="nav-item" data-tab="pharmacy" id="nav-pharmacy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        <span>Pharmacy</span>
+      </button>
+      <button class="nav-item" data-tab="appointments" id="nav-appointments">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Appointments</span>
+      </button>
+      <button class="nav-item" data-tab="records" id="nav-records">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Health Records</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span>All Systems Online</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ───── Main Content ───── -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">
+        <span></span><span></span><span></span>
+      </button>
+      <h1 class="page-title" id="page-title">Dashboard</h1>
+      <div class="topbar-right">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search…" id="global-search" />
+        </div>
+        <div class="user-avatar" id="user-avatar">VC</div>
+      </div>
+    </header>
+
+    <!-- ─── Dashboard Tab ─── -->
+    <section class="tab-content active" id="tab-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card" id="stat-users">
+          <div class="stat-icon users-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="total-users">0</span>
+            <span class="stat-label">Total Users</span>
+          </div>
+        </div>
+        <div class="stat-card" id="stat-medicines">
+          <div class="stat-icon pharmacy-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="total-medicines">0</span>
+            <span class="stat-label">Medicines</span>
+          </div>
+        </div>
+        <div class="stat-card" id="stat-appointments">
+          <div class="stat-icon appointments-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="total-appointments">0</span>
+            <span class="stat-label">Appointments</span>
+          </div>
+        </div>
+        <div class="stat-card" id="stat-records">
+          <div class="stat-icon records-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="total-records">0</span>
+            <span class="stat-label">Health Records</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card recent-activity">
+          <div class="card-header">
+            <h3>Service Health</h3>
+            <button class="btn btn-sm btn-outline" id="btn-check-health">Refresh</button>
+          </div>
+          <div class="health-list" id="health-list">
+            <div class="health-item"><span class="health-name">User Service</span><span class="health-status checking" id="health-user">Checking…</span></div>
+            <div class="health-item"><span class="health-name">Pharmacy Service</span><span class="health-status checking" id="health-pharmacy">Checking…</span></div>
+            <div class="health-item"><span class="health-name">Appointment Service</span><span class="health-status checking" id="health-appointment">Checking…</span></div>
+            <div class="health-item"><span class="health-name">Health Records Service</span><span class="health-status checking" id="health-record">Checking…</span></div>
+          </div>
+        </div>
+        <div class="card quick-actions">
+          <div class="card-header"><h3>Quick Actions</h3></div>
+          <div class="actions-grid">
+            <button class="action-btn" onclick="switchTab('users')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+              <span>Add User</span>
+            </button>
+            <button class="action-btn" onclick="switchTab('pharmacy')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              <span>Add Medicine</span>
+            </button>
+            <button class="action-btn" onclick="switchTab('appointments')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Book Appointment</span>
+            </button>
+            <button class="action-btn" onclick="switchTab('records')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+              <span>New Record</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Users Tab ─── -->
+    <section class="tab-content" id="tab-users">
+      <div class="tab-header">
+        <h2>User Management</h2>
+        <button class="btn btn-primary" id="btn-add-user">+ Register User</button>
+      </div>
+
+      <!-- User Form -->
+      <div class="card form-card" id="user-form-card" style="display:none;">
+        <div class="card-header"><h3>Register New User</h3>
+          <button class="btn-close" id="btn-close-user-form">&times;</button>
+        </div>
+        <form id="user-form" class="form-grid">
+          <div class="form-group"><label>Full Name</label><input type="text" id="user-name" required placeholder="John Doe" /></div>
+          <div class="form-group"><label>Email</label><input type="email" id="user-email" required placeholder="john@example.com" /></div>
+          <div class="form-group"><label>Password</label><input type="password" id="user-password" required placeholder="Min 6 characters" /></div>
+          <div class="form-group"><label>Role</label>
+            <select id="user-role"><option value="patient">Patient</option><option value="doctor">Doctor</option><option value="admin">Admin</option></select>
+          </div>
+          <div class="form-group"><label>Phone</label><input type="text" id="user-phone" placeholder="+91-XXXXX-XXXXX" /></div>
+          <div class="form-actions"><button type="submit" class="btn btn-primary">Register</button></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="table-wrapper">
+          <table id="users-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Actions</th></tr></thead>
+            <tbody id="users-tbody"><tr><td colspan="5" class="empty-state">No users found. Click "Register User" to add one.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Pharmacy Tab ─── -->
+    <section class="tab-content" id="tab-pharmacy">
+      <div class="tab-header">
+        <h2>Pharmacy Inventory</h2>
+        <button class="btn btn-primary" id="btn-add-medicine">+ Add Medicine</button>
+      </div>
+
+      <div class="card form-card" id="medicine-form-card" style="display:none;">
+        <div class="card-header"><h3>Add Medicine</h3>
+          <button class="btn-close" id="btn-close-medicine-form">&times;</button>
+        </div>
+        <form id="medicine-form" class="form-grid">
+          <div class="form-group"><label>Medicine Name</label><input type="text" id="med-name" required placeholder="Paracetamol" /></div>
+          <div class="form-group"><label>Brand</label><input type="text" id="med-brand" required placeholder="Cipla" /></div>
+          <div class="form-group"><label>Category</label>
+            <select id="med-category"><option value="tablet">Tablet</option><option value="capsule">Capsule</option><option value="syrup">Syrup</option><option value="injection">Injection</option><option value="ointment">Ointment</option><option value="drops">Drops</option></select>
+          </div>
+          <div class="form-group"><label>Price (₹)</label><input type="number" id="med-price" required placeholder="50" step="0.01" /></div>
+          <div class="form-group"><label>Stock</label><input type="number" id="med-stock" required placeholder="100" /></div>
+          <div class="form-group"><label>Prescription Required</label>
+            <select id="med-prescription"><option value="false">No</option><option value="true">Yes</option></select>
+          </div>
+          <div class="form-group full-width"><label>Description</label><textarea id="med-description" placeholder="Medicine description…" rows="2"></textarea></div>
+          <div class="form-actions"><button type="submit" class="btn btn-primary">Add Medicine</button></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="table-wrapper">
+          <table id="pharmacy-table">
+            <thead><tr><th>Name</th><th>Brand</th><th>Category</th><th>Price</th><th>Stock</th><th>Rx</th><th>Actions</th></tr></thead>
+            <tbody id="pharmacy-tbody"><tr><td colspan="7" class="empty-state">No medicines found. Click "Add Medicine" to get started.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Appointments Tab ─── -->
+    <section class="tab-content" id="tab-appointments">
+      <div class="tab-header">
+        <h2>Appointments</h2>
+        <button class="btn btn-primary" id="btn-add-appointment">+ Book Appointment</button>
+      </div>
+
+      <div class="card form-card" id="appointment-form-card" style="display:none;">
+        <div class="card-header"><h3>Book Appointment</h3>
+          <button class="btn-close" id="btn-close-appointment-form">&times;</button>
+        </div>
+        <form id="appointment-form" class="form-grid">
+          <div class="form-group"><label>Patient Name</label><input type="text" id="appt-patient" required placeholder="Jane Doe" /></div>
+          <div class="form-group"><label>Patient Email</label><input type="email" id="appt-email" required placeholder="jane@example.com" /></div>
+          <div class="form-group"><label>Doctor Name</label><input type="text" id="appt-doctor" required placeholder="Dr. Smith" /></div>
+          <div class="form-group"><label>Department</label>
+            <select id="appt-department"><option value="general">General</option><option value="cardiology">Cardiology</option><option value="dermatology">Dermatology</option><option value="neurology">Neurology</option><option value="orthopedics">Orthopedics</option><option value="pediatrics">Pediatrics</option></select>
+          </div>
+          <div class="form-group"><label>Date</label><input type="date" id="appt-date" required /></div>
+          <div class="form-group"><label>Time</label><input type="time" id="appt-time" required /></div>
+          <div class="form-group full-width"><label>Notes</label><textarea id="appt-notes" placeholder="Additional notes…" rows="2"></textarea></div>
+          <div class="form-actions"><button type="submit" class="btn btn-primary">Book</button></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="table-wrapper">
+          <table id="appointments-table">
+            <thead><tr><th>Patient</th><th>Doctor</th><th>Department</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="appointments-tbody"><tr><td colspan="7" class="empty-state">No appointments found. Click "Book Appointment" to create one.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Health Records Tab ─── -->
+    <section class="tab-content" id="tab-records">
+      <div class="tab-header">
+        <h2>Health Records</h2>
+        <button class="btn btn-primary" id="btn-add-record">+ New Record</button>
+      </div>
+
+      <div class="card form-card" id="record-form-card" style="display:none;">
+        <div class="card-header"><h3>Create Health Record</h3>
+          <button class="btn-close" id="btn-close-record-form">&times;</button>
+        </div>
+        <form id="record-form" class="form-grid">
+          <div class="form-group"><label>Patient Name</label><input type="text" id="rec-patient" required placeholder="Jane Doe" /></div>
+          <div class="form-group"><label>Patient Email</label><input type="email" id="rec-email" required placeholder="jane@example.com" /></div>
+          <div class="form-group"><label>Age</label><input type="number" id="rec-age" required placeholder="30" /></div>
+          <div class="form-group"><label>Blood Group</label>
+            <select id="rec-blood"><option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option><option value="AB+">AB+</option><option value="AB-">AB-</option><option value="O+">O+</option><option value="O-">O-</option></select>
+          </div>
+          <div class="form-group"><label>Diagnosis</label><input type="text" id="rec-diagnosis" required placeholder="Hypertension" /></div>
+          <div class="form-group"><label>Doctor Name</label><input type="text" id="rec-doctor" required placeholder="Dr. Smith" /></div>
+          <div class="form-group full-width"><label>Treatment</label><textarea id="rec-treatment" required placeholder="Prescribed medications and treatment plan…" rows="2"></textarea></div>
+          <div class="form-group full-width"><label>Medications (comma-separated)</label><input type="text" id="rec-medications" placeholder="Aspirin, Lisinopril" /></div>
+          <div class="form-group full-width"><label>Notes</label><textarea id="rec-notes" placeholder="Additional notes…" rows="2"></textarea></div>
+          <div class="form-actions"><button type="submit" class="btn btn-primary">Create Record</button></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="table-wrapper">
+          <table id="records-table">
+            <thead><tr><th>Patient</th><th>Age</th><th>Blood</th><th>Diagnosis</th><th>Doctor</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody id="records-tbody"><tr><td colspan="7" class="empty-state">No health records found. Click "New Record" to create one.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ─── Toast Container ─── -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
